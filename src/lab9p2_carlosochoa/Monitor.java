@@ -53,4 +53,25 @@ public class Monitor {
         }
         
     }
+    
+    public ArrayList<Estudiante> filtrarEstudiantes(String filtro){
+        ArrayList<Estudiante> resultado = new ArrayList<>();
+        
+        for (Estudiante estudiante : estudiantes) {
+            if(filtro.equalsIgnoreCase("activos")){
+                if(estudiante.getEstado().equals("Activo")){
+                    resultado.add(estudiante);
+                }
+                
+            }else if(filtro.equals("Inactivos")){
+                if(estudiante.getEstado().equals("Inactivo")){
+                    resultado.add(estudiante);
+                }
+            }else{
+                resultado.add(estudiante);
+            }
+            
+        }
+        return resultado;
+    }
 }
