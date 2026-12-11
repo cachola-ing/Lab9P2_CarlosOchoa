@@ -7,6 +7,8 @@ package lab9p2_carlosochoa;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.tree.DefaultMutableTreeNode;
+import javax.swing.tree.DefaultTreeModel;
 
 /**
  *
@@ -27,13 +29,12 @@ public class Main extends javax.swing.JFrame {
 
         initComponents();
         setLocationRelativeTo(null);
-        configurarTabla();
-        configurarArbol();
-        configurarComboBox();
-        actualizarTabla();
+//        configurarTabla();
+//        configurarArbol();
+//        configurarComboBox();
+//        actualizarTabla();
 
-        jtEstudiantes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-
+//        jtEstudiantes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         DefaultTableModel modelo = (DefaultTableModel) jtEstudiantes.getModel();
 
         modelo.setRowCount(0);
@@ -56,13 +57,13 @@ public class Main extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jtreeEstudiantes = new javax.swing.JTree();
         jLabel3 = new javax.swing.JLabel();
-        txtID = new javax.swing.JTextField();
+        txtId = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         cbEstado = new javax.swing.JComboBox<>();
         jScrollPane3 = new javax.swing.JScrollPane();
-        jtEstudiantes = new JTable() {  @Override  public Component prepareRenderer(TableCellRenderer renderer,  int row, int column) {  Component c = super.prepareRenderer(renderer, row, column);  int fila = convertRowIndexToModel(row);  Object valor = getModel().getValueAt(fila, 0);  if ("Valor 1".equals(valor)) {  c.setBackground(Color.GREEN);  } else {  c.setBackground(Color.LIGHT_GRAY);  }  c.setForeground(Color.BLACK);  return c;  } };
+        jtEstudiantes = new javax.swing.JTable();
         btnAgregarEstudiantes = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
 
@@ -104,7 +105,7 @@ public class Main extends javax.swing.JFrame {
 
         jLabel5.setText("Estado:");
 
-        cbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Activo", "Inactivo", " " }));
 
         jtEstudiantes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -154,7 +155,7 @@ public class Main extends javax.swing.JFrame {
                                     .addGroup(jpMainLayout.createSequentialGroup()
                                         .addComponent(jLabel3)
                                         .addGap(18, 18, 18)
-                                        .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(18, 18, 18)
                                         .addComponent(jLabel4)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -189,7 +190,7 @@ public class Main extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jpMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4)
                     .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel5)
@@ -227,45 +228,83 @@ public class Main extends javax.swing.JFrame {
 
     private void btnAgregarEstudiantesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAgregarEstudiantesMouseClicked
         // TODO add your handling code here:
-        String id = txtID.getText().trim();
+        String id = txtId.getText().trim();
         String nombre = txtNombre.getText().trim();
         String estado = cbEstado.getSelectedItem().toString();
-        
-        if(id.isEmpty()||nombre.isEmpty()){
+
+        if (id.isEmpty() || nombre.isEmpty()) {
             JOptionPane.showMessageDialog(this, "debe completar todos los campos");
             return;
         }
-        
-        if(id.length() != 8){
+
+        if (id.length() != 8) {
             JOptionPane.showMessageDialog(this, "el id debe contener 8 numeros");
             return;
         }
-        
+
         for (int i = 0; i < id.length(); i++) {
-            if(id.charAt(i) < '0'||id.charAt(i) > '9'){
+            if (id.charAt(i) < '0' || id.charAt(i) > '9') {
                 JOptionPane.showMessageDialog(this, "El id debe contener unicamente numeros");
                 return;
             }
-            
+
         }
-        
-        if(monitor.buscarEstudiante(id) != null){
+
+        if (monitor.buscarEstudiante(id) != null) {
             JOptionPane.showMessageDialog(this, "este id ya esta registrado");
             return;
         }
-        
+
         Estudiante estudiante = new Estudiante(id, nombre, estado);
-        
+
         monitor.agrgarEstudiantes(estudiante);
-        
+        limpiarCampos();
+
         JOptionPane.showMessageDialog(this, "Estudiante registrado correctamente");
-        
+
     }//GEN-LAST:event_btnAgregarEstudiantesMouseClicked
 
-   
-    /**
-     * @param args the command line arguments
-     */
+    private void limpiarCampos() {
+        txtId.setText("");
+        txtNombre.setText("");
+        cbEstado.setSelectedIndex(0);
+    }
+
+    private void configurarTabla() {
+        jtEstudiantes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    }
+    private void configurarArbol() {
+
+    DefaultMutableTreeNode raiz =
+            new DefaultMutableTreeNode("Estudiantes");
+
+    DefaultMutableTreeNode todos =
+            new DefaultMutableTreeNode("Todos los estudiantes");
+
+    DefaultMutableTreeNode activos =
+            new DefaultMutableTreeNode("Activos");
+
+    DefaultMutableTreeNode inactivos =
+            new DefaultMutableTreeNode("Inactivos");
+
+    raiz.add(todos);
+    raiz.add(activos);
+    raiz.add(inactivos);
+
+    DefaultTreeModel modelo = new DefaultTreeModel(raiz);
+
+    jtreeEstudiantes.setModel(modelo);
+    jtreeEstudiantes.expandRow(0);
+    jtreeEstudiantes.setSelectionRow(1);
+}
+        private void configurarComboBox() {
+    cbEstado.removeAllItems();
+    cbEstado.addItem("Activo");
+    cbEstado.addItem("Inactivo");
+}
+        /**
+         * @param args the command line arguments
+         */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -304,7 +343,7 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JPanel jpMain;
     private javax.swing.JTable jtEstudiantes;
     private javax.swing.JTree jtreeEstudiantes;
-    private javax.swing.JTextField txtID;
+    private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
 }
