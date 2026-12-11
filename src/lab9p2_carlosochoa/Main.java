@@ -4,6 +4,7 @@
  */
 package lab9p2_carlosochoa;
 
+import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
@@ -12,9 +13,9 @@ import javax.swing.table.DefaultTableModel;
  * @author USUARIO
  */
 public class Main extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Main.class.getName());
-    
+
     private Monitor monitor = new Monitor();
     private String filtroActual = "Todos los estudiantes";
 
@@ -23,9 +24,16 @@ public class Main extends javax.swing.JFrame {
      */
     public Main() {
         initComponents();
-        
+
+        initComponents();
+        setLocationRelativeTo(null);
+        configurarTabla();
+        configurarArbol();
+        configurarComboBox();
+        actualizarTabla();
+
         jtEstudiantes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        
+
         DefaultTableModel modelo = (DefaultTableModel) jtEstudiantes.getModel();
 
         modelo.setRowCount(0);
@@ -120,6 +128,11 @@ public class Main extends javax.swing.JFrame {
         jScrollPane3.setViewportView(jtEstudiantes);
 
         btnAgregarEstudiantes.setText("Agregar Estudiantes");
+        btnAgregarEstudiantes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnAgregarEstudiantesMouseClicked(evt);
+            }
+        });
 
         jButton2.setText("Eliminar estudiantes de la Faz de la Tierra");
         jButton2.addActionListener(this::jButton2ActionPerformed);
@@ -209,9 +222,37 @@ public class Main extends javax.swing.JFrame {
     private void jtreeEstudiantesValueChanged(javax.swing.event.TreeSelectionEvent evt) {//GEN-FIRST:event_jtreeEstudiantesValueChanged
         // TODO add your handling code here:
         jtreeEstudiantes.getLastSelectedPathComponent();
-        
+
     }//GEN-LAST:event_jtreeEstudiantesValueChanged
 
+    private void btnAgregarEstudiantesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAgregarEstudiantesMouseClicked
+        // TODO add your handling code here:
+        String id = txtID.getText().trim();
+        String nombre = txtNombre.getText().trim();
+        String estado = cbEstado.getSelectedItem().toString();
+        
+        if(id.isEmpty()||nombre.isEmpty()){
+            JOptionPane.showMessageDialog(this, "debe completar todos los campos");
+            return;
+        }
+        
+        if(id.length() != 8){
+            JOptionPane.showMessageDialog(this, "el id debe contener 8 numeros");
+            return;
+        }
+        
+        for (int i = 0; i < id.length(); i++) {
+            if(id.charAt(i) < '0'||id.charAt(i) > '9'){
+                JOptionPane.showMessageDialog(this, "El id debe contener unicamente numeros");
+                return;
+            }
+            
+        }
+        
+        
+    }//GEN-LAST:event_btnAgregarEstudiantesMouseClicked
+
+   
     /**
      * @param args the command line arguments
      */

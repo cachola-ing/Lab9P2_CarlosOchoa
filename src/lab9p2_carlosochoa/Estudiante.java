@@ -9,21 +9,21 @@ package lab9p2_carlosochoa;
  * @author USUARIO
  */
 public class Estudiante {
-    private int id;
+    private String id;
     private String nombre;
     private String estado;
 
-    public Estudiante(int id, String nombre, String estado) {
+    public Estudiante(String id, String nombre, String estado) {
         this.id = id;
         this.nombre = nombre;
         this.estado = estado;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -42,6 +42,8 @@ public class Estudiante {
     public void setEstado(String estado) {
         this.estado = estado;
     }
+
+   
     
     
     
