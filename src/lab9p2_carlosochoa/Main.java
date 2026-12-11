@@ -249,6 +249,16 @@ public class Main extends javax.swing.JFrame {
             
         }
         
+        if(monitor.buscarEstudiante(id) != null){
+            JOptionPane.showMessageDialog(this, "este id ya esta registrado");
+            return;
+        }
+        
+        Estudiante estudiante = new Estudiante(id, nombre, estado);
+        
+        monitor.agrgarEstudiantes(estudiante);
+        
+        JOptionPane.showMessageDialog(this, "Estudiante registrado correctamente");
         
     }//GEN-LAST:event_btnAgregarEstudiantesMouseClicked
 
